@@ -134,12 +134,12 @@ export default {
                     return;
                 }
 
-                if (dependency.hasOwnProperty('in') && dependency.in.includes(dependencyValue)) {
+                if (dependency.hasOwnProperty('in') && Array.isArray(dependency.in) && dependency.in.some(v => v == dependencyValue)) {
                     this.dependenciesSatisfied = true;
                     return;
                 }
 
-                if (dependency.hasOwnProperty('notin') && !dependency.notin.includes(dependencyValue)) {
+                if (dependency.hasOwnProperty('notin') && Array.isArray(dependency.notin) && !dependency.notin.some(v => v == dependencyValue)) {
                     this.dependenciesSatisfied = true;
                     return;
                 }
